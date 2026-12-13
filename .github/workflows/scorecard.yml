@@ -16,27 +16,9 @@ permissions:
 
 jobs:
   analysis:
-    name: Scorecard analysis
-    runs-on: ubuntu-latest
     permissions:
-      security-events: write
-      id-token: write
+      security-events: write  # upload SARIF
+      id-token: write  # authenticate to OpenSSF
       contents: read
-      actions: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Run Scorecard
-        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
-        with:
-          results_file: results.sarif
-          results_format: sarif
-          publish_results: true
-
-      - name: Upload SARIF
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-        with:
-          sarif_file: results.sarif
+      actions: read  # inspect workflow runs
+    uses: somethingwithproof/.github/.github/workflows/scorecard.yml@67b7c08e8553c5accc34c80699134bc5f9152bc5 # main
