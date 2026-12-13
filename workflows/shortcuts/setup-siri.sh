@@ -49,7 +49,7 @@ echo "  System Settings > Keyboard > Keyboard Shortcuts > Services"
 echo ""
 
 # Check if Siri is enabled
-if defaults read com.apple.assistant.support "Assistant Enabled" 2>/dev/null | grep -q "1"; then
+if defaults read com.apple.assistant.support "Assistant Enabled" 2>/dev/null | grep "1" >/dev/null; then
     echo "Siri status: ENABLED"
 else
     echo "Siri status: May not be enabled"
