@@ -53,6 +53,21 @@ Buy groceries @errands +shopping !1 due:tomorrow
 
 The native workflow creates a high-priority reminder due tomorrow, routes it to the `shopping` list, and records the context. Without a project or context marker, quick capture uses `Inbox`.
 
+To try the parser without creating a reminder, run
+`bash tests/test_natural_language_parser.sh` from the source checkout on macOS.
+It checks the example above against the Alfred parser and prints
+`Production parser checks passed`. This check does not require Alfred.
+
+## Roadmap
+
+The next capture features under consideration are
+[recurring tasks](https://github.com/somethingwithproof/MacGTD/issues/60)
+and a [waiting-for list](https://github.com/somethingwithproof/MacGTD/issues/61).
+Before shipping recurrence, test what happens across month boundaries and
+daylight saving changes. For follow-ups, verify that completing a task clears
+the pending reminder. Both features should preserve existing capture syntax
+and pass the native Reminders tests on both fresh and upgraded workflows.
+
 ## Capture syntax
 
 The native task parser and Alfred task capture recognize these markers. Provider adapters have their own field and routing support.
