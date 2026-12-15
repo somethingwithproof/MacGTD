@@ -353,10 +353,11 @@ on extractDateTime(inputText)
     end if
     if my findPattern(cleanedText, "(?<!\\S)due:[^\\s]+") is not "" then error "Unsupported or invalid due date"
     -- Plain quantities are never times. Bare hours require 'at' or AM/PM.
-    set timePattern to "(?i)(?<!\\S)(?:at\\s+[0-9]{1,2}(?::[0-9]{2})?(?:am|pm)?|[0-9]{1,2}:[0-9]{2}(?:am|pm)?|[0-9]{1,2}(?:am|pm))(?=\\s|$)"
+    -- Match the full clock first so "at 3 PM" cannot be consumed as "at 3".
+    set timePattern to "(?i)(?<!\\S)(?:(?:at\\s+)?[0-9]{1,2}(?::[0-9]{2})?\\h*(?:am|pm)|at\\s+[0-9]{1,2}(?::[0-9]{2})?|[0-9]{1,2}:[0-9]{2})(?=\\s|$)"
     set timeMatch to my findPattern(cleanedText, timePattern)
     if timeMatch is not "" then
-        set timeWord to timeMatch
+        set timeWord to my trimText(timeMatch)
         if timeWord starts with "at " then set timeWord to my trimText(text 4 thru -1 of timeWord)
         set secondsOfDay to my parseTime(timeWord)
         if secondsOfDay is missing value then error "Invalid time: " & timeWord
@@ -386,11 +387,11 @@ end parseISODate
 on parseTime(timeStr)
     try
         set timeStr to ((current application's NSString's stringWithString:timeStr)'s lowercaseString()) as text
-        if my findPattern(timeStr, "^[0-9]{1,2}(:[0-9]{2})?(am|pm)?$") is "" then return missing value
+        if my findPattern(timeStr, "^[0-9]{1,2}(:[0-9]{2})?(?:\\h*(?:am|pm))?$") is "" then return missing value
         set suffix to ""
         if timeStr ends with "am" or timeStr ends with "pm" then
             set suffix to text -2 thru -1 of timeStr
-            set timeStr to text 1 thru -3 of timeStr
+            set timeStr to my trimText(text 1 thru -3 of timeStr)
         end if
         set colonPosition to offset of ":" in timeStr
         set theMinute to 0

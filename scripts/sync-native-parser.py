@@ -55,11 +55,10 @@ on parseEventInput(inputText)
         if durationMinutes < 1 then error "Event duration must be positive"
         set inputText to my removePattern(inputText, durationMarker)
     end if
-    set timeMarker to my findPattern(inputText, "(?i)(?<!\\S)(?:at\\s+[0-9]{1,2}(?::[0-9]{2})?(?:am|pm)?|[0-9]{1,2}:[0-9]{2}(?:am|pm)?|[0-9]{1,2}(?:am|pm))(?=\\s|$)")
     set dateInfo to my extractDateTime(inputText)
     set capturedStart to parsedDate of dateInfo
     if capturedStart is missing value then set capturedStart to current date
-    if timeMarker is "" then set time of capturedStart to 9 * hours
+    if not hasExplicitTime of dateInfo then set time of capturedStart to 9 * hours
     set capturedTitle to my trimText(cleanedText of dateInfo)
     if capturedTitle is "" then error "Event title cannot be empty"
     return {eventTitle:capturedTitle, eventStart:capturedStart, eventEnd:(capturedStart + durationMinutes * minutes), eventLocation:capturedLocation}

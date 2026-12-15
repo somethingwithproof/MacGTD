@@ -227,6 +227,33 @@ class Components(unittest.TestCase):
                 end run''', self.compiled(name), SCRIPTS / "preferences_manager.scpt", env=self.env)
                 self.assertEqual(result, "reminders")
 
+    def test_task_clock_markers_preserve_title_and_due_time(self):
+        compiled = self.compiled("natural_language_task.scpt")
+        probe = '''on run argv
+            set parser to load script POSIX file (item 1 of argv)
+            set parsed to parser's parseTaskInput(item 2 of argv)
+            set d to dueDate of parsed
+            return (taskText of parsed) & "|" & (time of d) & "|" & (hasDueTime of parsed as text)
+        end run'''
+        for marker, expected in (
+            ("at 3 PM", "Call Alex|54000|true"),
+            ("3:30 pm", "Call Alex|55800|true"),
+            ("3\u202fPM", "Call Alex|54000|true"),
+            ("at 12 AM", "Call Alex|0|true"),
+            ("12 pm", "Call Alex|43200|true"),
+            ("3pm", "Call Alex|54000|true"),
+            ("15:00", "Call Alex|54000|true"),
+            ("3 people", "Call Alex 3 people|0|false"),
+            ("3 ambassadors", "Call Alex 3 ambassadors|0|false"),
+            ("3 PMs", "Call Alex 3 PMs|0|false"),
+            ("3:30 amending notes", "Call Alex amending notes|12600|true"),
+        ):
+            with self.subTest(marker=marker):
+                result = osa(probe, compiled, "Call Alex due:2030-05-20 " + marker)
+                self.assertEqual(result, expected)
+        with self.assertRaisesRegex(AssertionError, "Invalid time"):
+            osa(probe, compiled, "Call Alex due:2030-05-20 at 15 PM")
+
     def test_calendar_parser_metadata_without_gui(self):
         bundle = ROOT / "workflows/apple/GTD-EventCapture.workflow/Contents/document.wflow"
         source = plistlib.loads(bundle.read_bytes())["actions"][0]["action"]["ActionParameters"]["source"]
@@ -234,13 +261,16 @@ class Components(unittest.TestCase):
         path.write_text(source)
         compiled = self.path / "event.scpt"
         command("osacompile", "-o", compiled, path)
-        result = osa('''on run argv
+        probe = '''on run argv
             set parser to load script POSIX file (item 1 of argv)
-            set metadata to parser's parseEventInput("O'Brien café due:2030-05-20 14:15 45m @Conference Room")
+            set metadata to parser's parseEventInput(item 2 of argv)
             set d to eventStart of metadata
             return (eventTitle of metadata) & "|" & (time of d) & "|" & ((eventEnd of metadata) - d) & "|" & (eventLocation of metadata)
-        end run''', compiled)
-        self.assertEqual(result, "O'Brien café|51300|2700|Conference Room")
+        end run'''
+        for marker, seconds in (("14:15", 51300), ("3 PM", 54000), ("12 AM", 0), ("", 32400)):
+            with self.subTest(marker=marker):
+                result = osa(probe, compiled, f"O'Brien café due:2030-05-20 {marker} 45m @Conference Room")
+                self.assertEqual(result, f"O'Brien café|{seconds}|2700|Conference Room")
         _, code = command("osascript", "-", compiled, input='''on run argv
             set parser to load script POSIX file (item 1 of argv)
             parser's parseEventInput("Meeting tomorrow 0m")
