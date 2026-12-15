@@ -20,6 +20,7 @@ cp LICENSE README.md "$PACKAGE_DIR/"
 cd "$PACKAGE_DIR"
 zip -r MacGTD.zip workflows locales scripts/i18n.py LICENSE README.md -x '*.DS_Store'
 unzip -t MacGTD.zip
+python3 "$REPO_ROOT/scripts/verify-release.py" MacGTD.zip
 mv MacGTD.zip "$REPO_ROOT/dist/MacGTD.zip"
 cd "$REPO_ROOT/dist"
 shasum -a 256 MacGTD.zip MacGTD.alfredworkflow > SHA256SUMS

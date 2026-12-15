@@ -4,6 +4,7 @@
 from pathlib import Path
 import plistlib
 import re
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -42,6 +43,34 @@ class Validation(unittest.TestCase):
             self.assertEqual(actual, expected, "Package contains missing or stale files")
             for path in expected:
                 self.assertEqual((source / path).read_bytes(), (Path(directory) / path).read_bytes())
+
+    def test_release_package_round_trip(self):
+        command("bash", "scripts/package-release.sh", timeout=120)
+        with tempfile.TemporaryDirectory(prefix="macgtd-release-") as directory:
+            with zipfile.ZipFile(ROOT / "dist/MacGTD.zip") as archive:
+                archive.extractall(directory)
+            output, _ = command(sys.executable, "scripts/i18n.py", "--lang", "de",
+                                "menubar.quick_capture", cwd=directory)
+            self.assertEqual(output, "GTD-Schnellerfassung")
+            library = "GTDLib.scptd/Contents/Resources/Scripts/main.scpt"
+            self.assertEqual((Path(directory) / "workflows/alfred" / library).read_bytes(),
+                             (ROOT / "dist" / library).read_bytes())
+
+    def test_release_rejects_missing_and_stale_files(self):
+        command("bash", "scripts/package-release.sh", timeout=120)
+        with tempfile.TemporaryDirectory(prefix="macgtd-verify-") as directory:
+            candidate = Path(directory) / "candidate.zip"
+            with zipfile.ZipFile(ROOT / "dist/MacGTD.zip") as original:
+                for filename, replacement in (("locales/de.json", None), ("scripts/i18n.py", b"stale")):
+                    with self.subTest(file=filename):
+                        with zipfile.ZipFile(candidate, "w") as archive:
+                            for entry in original.infolist():
+                                if entry.filename != filename:
+                                    archive.writestr(entry.filename, original.read(entry))
+                                elif replacement is not None:
+                                    archive.writestr(filename, replacement)
+                        with self.assertRaisesRegex(AssertionError, re.escape(filename)):
+                            command(sys.executable, "scripts/verify-release.py", candidate)
 
     def test_alfred_action_targets(self):
         source = ROOT / "workflows/alfred/workflow"
