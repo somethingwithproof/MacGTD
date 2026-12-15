@@ -26,6 +26,14 @@ on run argv
     my assertEqual(context of parsed, "@errands", "combined context")
     my assertEqual(project of parsed, "health", "combined project")
     my assertEqual(priority of parsed, 2, "combined priority")
+    set tomorrowStart to current date
+    set time of tomorrowStart to 0
+    set parsed to parser's parseTaskInput("Buy groceries @errands +shopping !1 due:tomorrow")
+    my assertEqual(taskText of parsed, "Buy groceries", "quick start title")
+    my assertEqual(context of parsed, "@errands", "quick start context")
+    my assertEqual(project of parsed, "shopping", "quick start list")
+    my assertEqual(priority of parsed, 1, "quick start priority")
+    my assertEqual(dueDate of parsed, tomorrowStart + days, "quick start date")
     my assertEqual(parser's parseTime("2:30pm"), 14 * hours + 30 * minutes, "time parsing")
     repeat with relativeDay in {"today", "tomorrow", "next week"}
         set parsed to parser's parseTaskInput("Plan " & relativeDay)
