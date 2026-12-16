@@ -61,7 +61,7 @@ on extractDateTime(inputText)
         end if
         set cleanedText to my removePattern(inputText, dateMatch)
     end if
-    if my findPattern(cleanedText, "(?<!\\S)due:[^\\s]+") is not "" then error "Unsupported or invalid due date"
+    if my findPattern(cleanedText, "(?i)(?<!\\S)due:[^\\s]+") is not "" then error "Unsupported or invalid due date"
     -- Plain quantities are never times. Bare hours require 'at' or AM/PM.
     -- Match the full clock first so "at 3 PM" cannot be consumed as "at 3".
     set timePattern to "(?i)(?<!\\S)(?:(?:at\\s+)?[0-9]{1,2}(?::[0-9]{2})?\\h*(?:am|pm)|at\\s+[0-9]{1,2}(?::[0-9]{2})?|[0-9]{1,2}:[0-9]{2})(?=\\s|$)"
