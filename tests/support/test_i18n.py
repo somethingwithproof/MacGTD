@@ -8,10 +8,12 @@ from __future__ import annotations
 import contextlib
 import io
 import os
+from pathlib import Path
 import re
 import runpy
 import subprocess
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -259,3 +261,70 @@ class I18nTests(unittest.TestCase):
             " ".join(i18n.t("runner.description", locale="de").split()),
             " ".join(runner_help.stdout.split()),
         )
+
+
+class MenuBarTests(unittest.TestCase):
+    def menu(self, *, inbox="2", overdue="1", fail="", lang="en_US.UTF-8"):
+        with tempfile.TemporaryDirectory() as directory:
+            # Isolate PATH so a missing fixture can never open the user's Reminders.
+            tools = Path(directory)
+            (tools / "dirname").symlink_to("/usr/bin/dirname")
+            (tools / "python3").symlink_to(sys.executable)
+            osa = tools / "osascript"
+            osa.write_text("""#!/bin/bash
+case "$2" in
+    *'in list "Inbox"'*) query=inbox; echo "$INBOX" ;;
+    *'due date'*) query=overdue; echo "$OVERDUE" ;;
+    *'every list'*) query=lists; echo 'Work: 3'; echo 'Home: 2' ;;
+    *) exit 2 ;;
+esac
+# A failed command may already have written partial output.
+[[ "$FAIL" != "$query" && "$FAIL" != all ]]
+""")
+            osa.chmod(0o700)
+            env = dict(PATH=directory, LANG=lang, USER="fixture", INBOX=inbox,
+                       OVERDUE=overdue, FAIL=fail)
+            result = subprocess.run(
+                ["/bin/bash", ROOT / "workflows/menubar/gtd-menubar.sh"],
+                env=env, capture_output=True, text=True, timeout=15,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return result.stdout.splitlines()
+
+    def test_unavailable_reminders_keeps_actions(self):
+        lines = self.menu(fail="all")
+        self.assertEqual(lines[0], "📥 ?")
+        self.assertIn("Inbox: ? tasks", lines)
+        self.assertIn("Overdue: ? tasks", lines)
+        self.assertNotIn("Work: 3", lines)
+        for action in ("GTD Quick Capture", "Open Reminders", "Weekly Review"):
+            self.assertTrue(any(line.startswith(action + " | ") for line in lines), action)
+        self.assertEqual(lines[-1], "Refresh | refresh=true")
+
+    def test_failed_overdue_read_is_unknown_in_translated_menu(self):
+        lines = self.menu(fail="overdue", lang="de_DE.UTF-8")
+        self.assertEqual(lines[0], "📥 2")
+        self.assertIn("Überfällig: ? Aufgaben", lines)
+        self.assertIn("Work: 3", lines)
+        self.assertEqual(lines[-1], "Aktualisieren | refresh=true")
+
+    def test_missing_inbox_keeps_overdue_warning(self):
+        lines = self.menu(fail="inbox")
+        self.assertEqual(lines[0], "📥 ? ⚠️ 1")
+        self.assertIn("Inbox: ? tasks", lines)
+        self.assertIn("Overdue: 1 tasks", lines)
+
+    def test_failed_list_read_preserves_counts_but_discards_partial_rows(self):
+        lines = self.menu(fail="lists")
+        self.assertEqual(lines[0], "📥 2 ⚠️ 1")
+        self.assertNotIn("Work: 3", lines)
+        self.assertIn("Refresh | refresh=true", lines)
+
+    def test_zero_is_distinct_from_missing_or_invalid_counts(self):
+        lines = self.menu(inbox="0", overdue="0")
+        self.assertEqual(lines[0], "📥 0")
+        self.assertIn("Overdue: 0 tasks", lines)
+        self.assertIn("Home: 2", lines)
+        lines = self.menu(inbox="", overdue="invalid")
+        self.assertEqual(lines[0], "📥 ?")
+        self.assertIn("Overdue: ? tasks", lines)
