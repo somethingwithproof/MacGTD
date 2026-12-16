@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Thomas Vincent <thomasvincent@gmail.com>
 # SPDX-License-Identifier: MIT
 
+from copy import copy
 from pathlib import Path
 import plistlib
 import re
@@ -56,21 +57,53 @@ class Validation(unittest.TestCase):
             self.assertEqual((Path(directory) / "workflows/alfred" / library).read_bytes(),
                              (ROOT / "dist" / library).read_bytes())
 
-    def test_release_rejects_missing_and_stale_files(self):
+    def test_release_rejects_missing_stale_and_nonexecutable_files(self):
         command("bash", "scripts/package-release.sh", timeout=120)
         with tempfile.TemporaryDirectory(prefix="macgtd-verify-") as directory:
             candidate = Path(directory) / "candidate.zip"
             with zipfile.ZipFile(ROOT / "dist/MacGTD.zip") as original:
-                for filename, replacement in (("locales/de.json", None), ("scripts/i18n.py", b"stale")):
+                for filename, change in (("locales/de.json", "omit"),
+                                         ("scripts/i18n.py", "replace"),
+                                         ("workflows/menubar/gtd-menubar.sh", "strip-execute")):
                     with self.subTest(file=filename):
                         with zipfile.ZipFile(candidate, "w") as archive:
                             for entry in original.infolist():
-                                if entry.filename != filename:
-                                    archive.writestr(entry.filename, original.read(entry))
-                                elif replacement is not None:
-                                    archive.writestr(filename, replacement)
+                                data = original.read(entry)
+                                output = copy(entry)
+                                if entry.filename == filename:
+                                    if change == "omit":
+                                        continue
+                                    if change == "replace":
+                                        data = b"stale"
+                                    else:
+                                        output.external_attr &= ~(0o111 << 16)
+                                archive.writestr(output, data)
                         with self.assertRaisesRegex(AssertionError, re.escape(filename)):
                             command(sys.executable, "scripts/verify-release.py", candidate)
+
+    def test_release_rejects_inconsistent_alfred_package(self):
+        command("bash", "scripts/package-release.sh", timeout=120)
+        with tempfile.TemporaryDirectory(prefix="macgtd-alfred-verify-") as directory:
+            candidate = Path(directory) / "candidate.alfredworkflow"
+            full = ROOT / "dist/MacGTD.zip"
+            with zipfile.ZipFile(ROOT / "dist/MacGTD.alfredworkflow") as original:
+                name = "scripts/add_task.scpt"
+                for change in ("missing", "stale", "duplicate", "extra"):
+                    with self.subTest(change=change):
+                        with zipfile.ZipFile(candidate, "w") as archive:
+                            for entry in original.infolist():
+                                if entry.filename != name or change in ("duplicate", "extra"):
+                                    archive.writestr(copy(entry), original.read(entry))
+                            if change == "stale":
+                                archive.writestr(name, b"stale")
+                            elif change == "duplicate":
+                                with self.assertWarns(UserWarning):
+                                    archive.writestr(name, original.read(name))
+                            elif change == "extra":
+                                archive.writestr("scripts/obsolete.scpt", b"obsolete")
+                        invalid = "scripts/obsolete.scpt" if change == "extra" else name
+                        with self.assertRaisesRegex(AssertionError, re.escape(invalid)):
+                            command(sys.executable, "scripts/verify-release.py", full, candidate)
 
     def test_alfred_action_targets(self):
         source = ROOT / "workflows/alfred/workflow"
