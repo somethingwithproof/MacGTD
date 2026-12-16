@@ -65,6 +65,19 @@ on run argv
     my assertEqual(year of dueDate of parsed, 2030, "ISO year")
     my assertEqual(month of dueDate of parsed as integer, 5, "ISO month")
     my assertEqual(day of dueDate of parsed, 20, "ISO day")
+    set parsed to parser's parseTaskInput("Check overdue:notice DuE:2030-05-20")
+    my assertEqual(taskText of parsed, "Check overdue:notice", "mixed-case marker boundary")
+    my assertEqual(day of dueDate of parsed, 20, "mixed-case due date")
+    repeat with invalidText in {"Submit Due:tomorow", "Submit DUE:2030-2-4", "Submit due:today DUE:tomorrow"}
+        set rejected to false
+        try
+            parser's parseTaskInput(invalidText as text)
+        on error errText
+            if errText is not "Unsupported or invalid due date" then error errText
+            set rejected to true
+        end try
+        if not rejected then error "Accepted invalid due marker in " & invalidText
+    end repeat
     if parser's parseTime("25:00") is not missing value then error "Invalid hour accepted"
     if parser's parseTime("12:60") is not missing value then error "Invalid minute accepted"
     my assertEqual(parser's reminderPriority(2), 5, "medium reminder priority")

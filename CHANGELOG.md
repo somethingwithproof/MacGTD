@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Capture now rejects invalid or repeated due markers regardless of capitalization. A typo such as `Due:tomorow` could leave the task without a due date.
 - Task and Calendar capture now recognize spaced times such as `at 3 PM` and `12 AM` without leaving the suffix in the title.
 - Native capture uses the tested production parser; date markers, token boundaries, priorities, and list routing preserve task text.
 - Alfred's referenced task, note, project, and inbox actions are shipped and receive input as arguments.
