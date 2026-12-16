@@ -29,11 +29,17 @@ msg() {
     fi
 }
 
-# Get inbox count
-INBOX_COUNT=$(osascript -e 'tell application "Reminders" to return count of (reminders in list "Inbox" whose completed is false)' 2>/dev/null || echo "?")
+read_count() {
+    local count
+    if count=$(osascript -e "$1" 2>/dev/null) && [[ "$count" =~ ^[0-9]+$ ]]; then
+        printf '%s\n' "$count"
+    else
+        echo "?"
+    fi
+}
 
-# Get overdue count
-OVERDUE_COUNT=$(osascript -e 'tell application "Reminders" to return count of (reminders whose completed is false and due date < (current date))' 2>/dev/null || echo "0")
+INBOX_COUNT=$(read_count 'tell application "Reminders" to return count of (reminders in list "Inbox" whose completed is false)')
+OVERDUE_COUNT=$(read_count 'tell application "Reminders" to return count of (reminders whose completed is false and due date < (current date))')
 
 LABEL_QUICK=$(msg "menubar.quick_capture" "GTD Quick Capture")
 LABEL_CLIP=$(msg "menubar.clipboard_capture" "GTD Clipboard Capture")
@@ -60,8 +66,8 @@ echo "${LABEL_INBOX}"
 echo "${LABEL_OVERDUE}"
 echo "---"
 
-# List all reminders lists with counts
-osascript -e '
+# Buffer list rows so a failed read cannot publish partial counts or hide the actions below.
+if LIST_COUNTS=$(osascript -e '
 tell application "Reminders"
     set output to ""
     repeat with aList in every list
@@ -73,9 +79,11 @@ tell application "Reminders"
     end repeat
     return output
 end tell
-' 2>/dev/null | while IFS= read -r line; do
-    if [[ -n "$line" ]]; then echo "$line"; fi
-done
+' 2>/dev/null); then
+    while IFS= read -r line; do
+        if [[ -n "$line" ]]; then printf '%s\n' "$line"; fi
+    done <<< "$LIST_COUNTS"
+fi
 
 echo "---"
 echo "${LABEL_OPEN} | bash='open' param1='-a' param2='Reminders' terminal=false"
