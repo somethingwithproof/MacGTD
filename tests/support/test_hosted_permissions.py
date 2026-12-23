@@ -7,6 +7,7 @@ import os
 import importlib.util
 from pathlib import Path
 import plistlib
+import subprocess
 import tempfile
 from unittest.mock import Mock, patch
 from types import SimpleNamespace
@@ -120,12 +121,15 @@ class HostedPermissions(unittest.TestCase):
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         denied, allowed = SimpleNamespace(returncode=1), SimpleNamespace(returncode=0)
-        with patch.object(module.time, "sleep"):
-            with patch.object(module, "run", side_effect=[denied, denied, allowed]):
+        hung = subprocess.TimeoutExpired("osascript", 10)
+        clock = [0]
+        with patch.object(module, "time", Mock(monotonic=lambda: clock[0],
+                                               sleep=lambda seconds: clock.__setitem__(0, clock[0] + seconds))):
+            with patch.object(module, "run", side_effect=[denied, hung, allowed]):
                 self.assertEqual(module.wait_for_accessibility(), 3)
             with patch.object(module, "run", return_value=denied) as run:
                 with self.assertRaisesRegex(RuntimeError, "did not return"):
-                    module.wait_for_accessibility(attempts=4)
+                    module.wait_for_accessibility(limit=4)
             self.assertEqual(run.call_count, 4)
 
     def test_provisioning_grants_lexical_and_resolved_runtime_paths(self):

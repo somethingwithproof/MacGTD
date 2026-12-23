@@ -66,7 +66,8 @@ Local GUI suites require an unlocked English desktop, Accessibility/Automation p
 
 On disposable GitHub-hosted Macs, an explicit Accessibility denial can restore
 the initially approved Accessibility/System Events grants and retry the same
-open dialog once. Recovery is limited to two refreshes per suite process and
+open dialog once. It first waits up to a minute until a new `osascript` process
+can read another app's windows, and fails if that never happens. Recovery is limited to two refreshes per suite process and
 logged in `test-results/desktop-permission-refresh.log`. It preserves application
 data and never restarts the workflow or retries product failures. Local and
 self-hosted accounts cannot use this recovery path.

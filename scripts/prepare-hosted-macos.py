@@ -29,8 +29,8 @@ def require_hosted():
         raise SystemExit("A macOS runner is required")
 
 
-def run(*args, check=True):
-    result = subprocess.run(args, check=False, capture_output=True, text=True, timeout=60)
+def run(*args, check=True, timeout=60):
+    result = subprocess.run(args, check=False, capture_output=True, text=True, timeout=timeout)
     if check and result.returncode:
         raise RuntimeError(f"Hosted preflight {args[0]} exited {result.returncode}: {result.stderr}")
     return result
@@ -72,13 +72,20 @@ def grant(database_key, clients, accessibility_only=False):
                 connection.execute(statement, [values[key] for key in keys])
 
 
-def wait_for_accessibility(attempts=30):
+def wait_for_accessibility(limit=60):
     """Return how many checks it took for a new osascript to read another app's windows."""
-    # "UI elements enabled" can be true while window access is still denied.
-    script = 'tell application "System Events" to count windows of process "Finder"'
-    for attempt in range(1, attempts + 1):
-        if run("osascript", "-e", script, check=False).returncode == 0:
-            return attempt
+    # "UI elements enabled" can be true while window access is still denied, so read
+    # windows the same way the dialog driver does.
+    script = 'tell application "System Events" to get windows of process "Finder"'
+    deadline = time.monotonic() + limit
+    attempt = 0
+    while time.monotonic() < deadline:
+        attempt += 1
+        try:
+            if run("osascript", "-e", script, check=False, timeout=10).returncode == 0:
+                return attempt
+        except subprocess.TimeoutExpired:
+            pass  # A hung check counts as denied; the deadline still applies.
         time.sleep(1)
     raise RuntimeError("Hosted runner Accessibility permission did not return")
 
