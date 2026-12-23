@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-22
+
+### Upgrade from 2.0.0
+
+- **Microsoft To Do and Google Keep:** capture now needs API credentials. Version 2.0.0 opened a browser and could not tell whether the item was saved. Run `setup-microsoft.sh` or `setup-google.sh` before you replace the workflow. MacGTD does not renew access tokens, and the Google account must have access to the Workspace Keep API.
+- **Notion:** a saved database ID still works when the database has one data source. If it has several, set the data source ID.
+- **Todoist in Alfred:** the `todoist` command-line tool is no longer used. Capture calls the Todoist API directly.
+
+See [API setup](workflows/api/README.md) for each service. Capture against live Todoist, Notion, Microsoft and Google accounts has not been tested. CI tests it against a local server.
+
 ### Supply-chain hardening
 
 - Added Python CodeQL security scanning and bounded Atheris fuzzing of the compiled native parser, with retained logs and reproducible failure inputs.
@@ -43,6 +53,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - CI validates on GitHub-hosted macOS 15 and 26 and runs native desktop E2E on a disposable hosted macOS 15 Intel runner.
 - Pull requests, main-branch pushes, scheduled runs, and manual dispatches exercise real Automator dialogs, Reminders, and Calendar with isolated fixtures and retained JUnit/log artifacts.
 - Licensed Alfred UI testing remains a separate local suite; hosted tests execute the packaged native actions directly.
+
+## [2.0.0] - 2026-02-08
+
+See the [2.0.0 release notes](https://github.com/somethingwithproof/MacGTD/releases/tag/v2.0.0).
 
 ## [1.0.0] - 2026-02-08
 
