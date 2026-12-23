@@ -79,14 +79,14 @@ def wait_for_accessibility(limit=60):
     script = 'tell application "System Events" to get windows of process "Finder"'
     deadline = time.monotonic() + limit
     attempt = 0
-    while time.monotonic() < deadline:
+    while (remaining := deadline - time.monotonic()) > 0:
         attempt += 1
         try:
-            if run("osascript", "-e", script, check=False, timeout=10).returncode == 0:
+            if run("osascript", "-e", script, check=False, timeout=min(10, remaining)).returncode == 0:
                 return attempt
         except subprocess.TimeoutExpired:
             pass  # A hung check counts as denied; the deadline still applies.
-        time.sleep(1)
+        time.sleep(max(0, min(1, deadline - time.monotonic())))
     raise RuntimeError("Hosted runner Accessibility permission did not return")
 
 

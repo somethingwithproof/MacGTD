@@ -140,6 +140,16 @@ class HostedPermissions(unittest.TestCase):
                     module.wait_for_accessibility(limit=4)
             self.assertEqual(run.call_count, 4)
 
+            def hang(*_args, timeout, **_kwargs):
+                clock[0] += timeout
+                raise subprocess.TimeoutExpired("osascript", timeout)
+
+            clock[0] = 0
+            with patch.object(module, "run", side_effect=hang):
+                with self.assertRaisesRegex(RuntimeError, "did not return"):
+                    module.wait_for_accessibility()
+            self.assertEqual(clock[0], 60)
+
     def test_provisioning_grants_lexical_and_resolved_runtime_paths(self):
         source = gui.ROOT / "scripts/prepare-hosted-macos.py"
         spec = importlib.util.spec_from_file_location("hosted_preparer_paths_test", source)
