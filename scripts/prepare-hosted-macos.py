@@ -119,10 +119,13 @@ def main():
                 "--accessibility-only")
         # macOS can refuse this restart. The check below decides whether access is back.
         restarted = run("sudo", "killall", "tccd", check=False).returncode == 0
-        checks = wait_for_accessibility()
-        with (results / "desktop-permission-refresh.log").open("a") as log:
-            log.write("Restored initially provisioned Accessibility and System Events grants on disposable hosted VM "
-                      f"(tccd restarted: {'yes' if restarted else 'no'}; access checks: {checks})\n")
+        outcome = "access did not return"
+        try:
+            outcome = f"access checks: {wait_for_accessibility()}"
+        finally:
+            with (results / "desktop-permission-refresh.log").open("a") as log:
+                log.write("Restored initially provisioned Accessibility and System Events grants on disposable "
+                          f"hosted VM (tccd restarted: {'yes' if restarted else 'no'}; {outcome})\n")
         print("Hosted desktop Accessibility grants refreshed; application data was preserved")
         return
     binaries = {"/bin/bash", "/bin/zsh", "/usr/bin/osascript", "/usr/bin/automator", str(Path(sys.executable).resolve()),

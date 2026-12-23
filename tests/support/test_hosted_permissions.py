@@ -114,6 +114,14 @@ class HostedPermissions(unittest.TestCase):
             self.assertEqual(run.call_count, 4)
             self.assertIn("tccd restarted: no; access checks: 1",
                           (results / "desktop-permission-refresh.log").read_text())
+            with patch.object(module, "ROOT", root), patch.object(module.os, "geteuid", return_value=501), \
+                    patch.object(module.sys, "argv", [str(source), "--refresh-accessibility"]), \
+                    patch.object(module, "run", return_value=SimpleNamespace(returncode=0)), \
+                    patch.object(module, "wait_for_accessibility", side_effect=RuntimeError("did not return")):
+                with self.assertRaisesRegex(RuntimeError, "did not return"):
+                    module.main()
+            self.assertIn("tccd restarted: yes; access did not return",
+                          (results / "desktop-permission-refresh.log").read_text())
 
     def test_refresh_waits_until_window_access_returns(self):
         source = gui.ROOT / "scripts/prepare-hosted-macos.py"
