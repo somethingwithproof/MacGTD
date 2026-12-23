@@ -72,6 +72,17 @@ def grant(database_key, clients, accessibility_only=False):
                 connection.execute(statement, [values[key] for key in keys])
 
 
+def wait_for_accessibility(attempts=30):
+    """Return how many checks it took for a new osascript to read another app's windows."""
+    # "UI elements enabled" can be true while window access is still denied.
+    script = 'tell application "System Events" to count windows of process "Finder"'
+    for attempt in range(1, attempts + 1):
+        if run("osascript", "-e", script, check=False).returncode == 0:
+            return attempt
+        time.sleep(1)
+    raise RuntimeError("Hosted runner Accessibility permission did not return")
+
+
 def main():
     require_hosted()
     parser = argparse.ArgumentParser(description=__doc__)
@@ -99,9 +110,12 @@ def main():
             run("sudo", "env", "GITHUB_ACTIONS=true", "RUNNER_ENVIRONMENT=github-hosted",
                 sys.executable, str(Path(__file__).resolve()), "--database", database,
                 "--accessibility-only")
-        run("sudo", "killall", "tccd", check=False)
+        # macOS can refuse this restart. The check below decides whether access is back.
+        restarted = run("sudo", "killall", "tccd", check=False).returncode == 0
+        checks = wait_for_accessibility()
         with (results / "desktop-permission-refresh.log").open("a") as log:
-            log.write("Restored initially provisioned Accessibility and System Events grants on disposable hosted VM\n")
+            log.write("Restored initially provisioned Accessibility and System Events grants on disposable hosted VM "
+                      f"(tccd restarted: {'yes' if restarted else 'no'}; access checks: {checks})\n")
         print("Hosted desktop Accessibility grants refreshed; application data was preserved")
         return
     binaries = {"/bin/bash", "/bin/zsh", "/usr/bin/osascript", "/usr/bin/automator", str(Path(sys.executable).resolve()),

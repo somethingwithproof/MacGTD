@@ -35,7 +35,7 @@ def respond(process, response):
             raise
         _hosted_accessibility_refreshes += 1
         command(sys.executable, ROOT / "scripts/prepare-hosted-macos.py",
-                "--refresh-accessibility", timeout=60)
+                "--refresh-accessibility", timeout=120)
         if process.poll() is not None:
             raise failure
         # Same process/window, one retry. The application is never relaunched.
