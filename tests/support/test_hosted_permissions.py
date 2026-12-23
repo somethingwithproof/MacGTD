@@ -7,6 +7,7 @@ import os
 import importlib.util
 from pathlib import Path
 import plistlib
+import subprocess
 import tempfile
 from unittest.mock import Mock, patch
 from types import SimpleNamespace
@@ -102,12 +103,52 @@ class HostedPermissions(unittest.TestCase):
             (results / "desktop-clients.plist").write_bytes(plistlib.dumps([["/usr/bin/osascript", 1]]))
             with patch.object(module, "ROOT", root), patch.object(module.os, "geteuid", return_value=501), \
                     patch.object(module.sys, "argv", [str(source), "--refresh-accessibility"]), \
-                    patch.object(module, "run") as run, patch("builtins.print"):
+                    patch.object(module, "run", side_effect=[
+                        SimpleNamespace(returncode=0), SimpleNamespace(returncode=0),
+                        SimpleNamespace(returncode=1), SimpleNamespace(returncode=0)]) as run, \
+                    patch("builtins.print"):
                 module.main()
-            self.assertEqual(run.call_count, 3)
             self.assertTrue(all("--accessibility-only" in call.args for call in run.call_args_list[:2]))
-            self.assertEqual(run.call_args_list[-1].args, ("sudo", "killall", "tccd"))
-            self.assertTrue((results / "desktop-permission-refresh.log").is_file())
+            self.assertEqual(run.call_args_list[2].args, ("sudo", "killall", "tccd"))
+            self.assertEqual(run.call_args_list[3].args[0], "osascript")
+            self.assertEqual(run.call_count, 4)
+            self.assertIn("tccd restarted: no; access checks: 1",
+                          (results / "desktop-permission-refresh.log").read_text())
+            with patch.object(module, "ROOT", root), patch.object(module.os, "geteuid", return_value=501), \
+                    patch.object(module.sys, "argv", [str(source), "--refresh-accessibility"]), \
+                    patch.object(module, "run", return_value=SimpleNamespace(returncode=0)), \
+                    patch.object(module, "wait_for_accessibility", side_effect=RuntimeError("did not return")):
+                with self.assertRaisesRegex(RuntimeError, "did not return"):
+                    module.main()
+            self.assertIn("tccd restarted: yes; access did not return",
+                          (results / "desktop-permission-refresh.log").read_text())
+
+    def test_refresh_waits_until_window_access_returns(self):
+        source = gui.ROOT / "scripts/prepare-hosted-macos.py"
+        spec = importlib.util.spec_from_file_location("hosted_preparer_wait_test", source)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        denied, allowed = SimpleNamespace(returncode=1), SimpleNamespace(returncode=0)
+        hung = subprocess.TimeoutExpired("osascript", 10)
+        clock = [0]
+        with patch.object(module, "time", Mock(monotonic=lambda: clock[0],
+                                               sleep=lambda seconds: clock.__setitem__(0, clock[0] + seconds))):
+            with patch.object(module, "run", side_effect=[denied, hung, allowed]):
+                self.assertEqual(module.wait_for_accessibility(), 3)
+            with patch.object(module, "run", return_value=denied) as run:
+                with self.assertRaisesRegex(RuntimeError, "did not return"):
+                    module.wait_for_accessibility(limit=4)
+            self.assertEqual(run.call_count, 4)
+
+            def hang(*_args, timeout, **_kwargs):
+                clock[0] += timeout
+                raise subprocess.TimeoutExpired("osascript", timeout)
+
+            clock[0] = 0
+            with patch.object(module, "run", side_effect=hang):
+                with self.assertRaisesRegex(RuntimeError, "did not return"):
+                    module.wait_for_accessibility()
+            self.assertEqual(clock[0], 60)
 
     def test_provisioning_grants_lexical_and_resolved_runtime_paths(self):
         source = gui.ROOT / "scripts/prepare-hosted-macos.py"

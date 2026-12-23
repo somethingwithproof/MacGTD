@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Hosted end-to-end tests wait until Accessibility access works again before retrying a dialog.
+
 ## [3.0.0] - 2026-12-22
 
 ### Upgrade from 2.0.0
