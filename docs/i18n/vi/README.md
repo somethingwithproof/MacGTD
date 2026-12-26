@@ -193,7 +193,7 @@ Các phiên bản macOS cũ hơn không được xác thực bởi CI hiện t�
 
 ## Bản địa hóa
 
-Các chuỗi văn bản hướng tới người dùng của CLI, trình chạy kiểm thử và thanh menu hỗ trợ sẵn 45 ngôn ngữ/khu vực (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) trong thư mục `locales/` thông qua `scripts/i18n.py` mà không phụ thuộc thư viện bên thứ ba. Cơ chế xác định ngôn ngữ sẽ kiểm tra `--lang`, sau đó đến `LC_ALL`, `LC_MESSAGES` và `LANG`, rồi quay về mặc định `en`.
+Các chuỗi văn bản hướng tới người dùng của CLI, trình chạy kiểm thử và thanh menu hỗ trợ sẵn 48 ngôn ngữ/khu vực (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) trong thư mục `locales/` thông qua `scripts/i18n.py` mà không phụ thuộc thư viện bên thứ ba. Cơ chế xác định ngôn ngữ sẽ kiểm tra `--lang`, sau đó đến `LC_ALL`, `LC_MESSAGES` và `LANG`, rồi quay về mặc định `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

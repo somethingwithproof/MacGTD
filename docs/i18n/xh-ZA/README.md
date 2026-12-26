@@ -193,7 +193,7 @@ Iinguqulelo ezindala ze-macOS aziqinisekiswa yi-CI yangoku. Uqhutywo lwababonele
 
 ## Uguqulelo lwasekhaya
 
-Imiyalezo ejolise kumsebenzisi ye-CLI, umqhubi wemvavanyo, kunye nebha yemenyu ifumaneka kwiilwimi zeendawo ezingama-45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) phantsi kwe-`locales/` nge-`scripts/i18n.py` ngaphandle kokuxhomekeka kwiilayibrari zangaphandle. Ukukhetha ulwimi lwendawo kuhlola u-`--lang`, kulandele u-`LC_ALL`, u-`LC_MESSAGES`, kunye no-`LANG`, kubuyele ku-`en` xa zingekho.
+Imiyalezo ejolise kumsebenzisi ye-CLI, umqhubi wemvavanyo, kunye nebha yemenyu ifumaneka kwiilwimi zeendawo ezingama-48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) phantsi kwe-`locales/` nge-`scripts/i18n.py` ngaphandle kokuxhomekeka kwiilayibrari zangaphandle. Ukukhetha ulwimi lwendawo kuhlola u-`--lang`, kulandele u-`LC_ALL`, u-`LC_MESSAGES`, kunye no-`LANG`, kubuyele ku-`en` xa zingekho.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

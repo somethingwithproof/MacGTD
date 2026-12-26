@@ -191,7 +191,7 @@ Eerdere macOS-versies worden niet gevalideerd door de huidige CI. Live providerr
 
 ## Lokalisatie
 
-Gebruikersgerichte strings voor CLI, testrunner en menubalk worden meegeleverd in 45 talen (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) onder `locales/` via `scripts/i18n.py` zonder afhankelijkheden van derden. Taalresolutie controleert achtereenvolgens `--lang`, `LC_ALL`, `LC_MESSAGES` en `LANG`, en valt terug op `en`.
+Gebruikersgerichte strings voor CLI, testrunner en menubalk worden meegeleverd in 48 talen (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) onder `locales/` via `scripts/i18n.py` zonder afhankelijkheden van derden. Taalresolutie controleert achtereenvolgens `--lang`, `LC_ALL`, `LC_MESSAGES` en `LANG`, en valt terug op `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

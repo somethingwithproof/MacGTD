@@ -193,7 +193,7 @@ Pull Requestዎች እና ወደ `main` የሚደረጉ ግፊቶች ማረጋ�
 
 ## አካባቢያዊነት
 
-ለተጠቃሚ የሚታዩ የCLI፣ የሙከራ አስፈጻሚ እና የምናሌ አሞሌ ጽሑፎች ያለምንም የሶስተኛ ወገን ጥገኝነት በ`scripts/i18n.py` አማካኝነት በ`locales/` ስር በ45 አካባቢዎች (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) ይቀርባሉ። የአካባቢ መለየት መጀመሪያ `--lang`ን፣ ከዚያም `LC_ALL`፣ `LC_MESSAGES` እና `LANG`ን ይፈትሻል፣ ካልተገኘ ወደ `en` ይመለሳል።
+ለተጠቃሚ የሚታዩ የCLI፣ የሙከራ አስፈጻሚ እና የምናሌ አሞሌ ጽሑፎች ያለምንም የሶስተኛ ወገን ጥገኝነት በ`scripts/i18n.py` አማካኝነት በ`locales/` ስር በ48 አካባቢዎች (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) ይቀርባሉ። የአካባቢ መለየት መጀመሪያ `--lang`ን፣ ከዚያም `LC_ALL`፣ `LC_MESSAGES` እና `LANG`ን ይፈትሻል፣ ካልተገኘ ወደ `en` ይመለሳል።
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

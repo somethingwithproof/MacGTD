@@ -193,7 +193,7 @@ Verisiyo za kera za macOS ntizigenzurwa na CI iriho ubu. Amasuzuma nyayo ku bata
 
 ## Indimi n'ihinduranyandiko
 
-Inyandiko zigaragarira ukoresha muri CLI, mu gikoresho gikora isuzuma, no ku murongo w'ibikoresho wo hejuru ziboneka mu ndimi 45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) muri `locales/` binyuze kuri `scripts/i18n.py` hatagombye ibindi bikoresho by'abandi. Guhitamo ururimi kubanza kugenzura `--lang`, hagakurikiraho `LC_ALL`, `LC_MESSAGES`, na `LANG`, byabura hagakoreshwa `en`.
+Inyandiko zigaragarira ukoresha muri CLI, mu gikoresho gikora isuzuma, no ku murongo w'ibikoresho wo hejuru ziboneka mu ndimi 48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) muri `locales/` binyuze kuri `scripts/i18n.py` hatagombye ibindi bikoresho by'abandi. Guhitamo ururimi kubanza kugenzura `--lang`, hagakurikiraho `LC_ALL`, `LC_MESSAGES`, na `LANG`, byabura hagakoreshwa `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

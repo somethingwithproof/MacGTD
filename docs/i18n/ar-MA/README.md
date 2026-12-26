@@ -193,7 +193,7 @@ gtd focus stop
 
 ## التوطين واللغات
 
-النصوص لي كيشوفها المستخدم فـ سطر الأوامر (CLI)، مشغّل الاختبارات، وشريط القوائم كيجيو بـ 45 لغة ومحلية (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) تحت `locales/` عبر `scripts/i18n.py` بلا حتى اعتمادية خارجية. تحديد اللغة كيقلّب أولاً فـ `--lang`، ومن بعد فـ `LC_ALL` و `LC_MESSAGES` و `LANG`، وإلى ما لقاش كيرجع لـ `en`.
+النصوص لي كيشوفها المستخدم فـ سطر الأوامر (CLI)، مشغّل الاختبارات، وشريط القوائم كيجيو بـ 48 لغة ومحلية (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) تحت `locales/` عبر `scripts/i18n.py` بلا حتى اعتمادية خارجية. تحديد اللغة كيقلّب أولاً فـ `--lang`، ومن بعد فـ `LC_ALL` و `LC_MESSAGES` و `LANG`، وإلى ما لقاش كيرجع لـ `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

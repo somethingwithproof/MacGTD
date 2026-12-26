@@ -193,7 +193,7 @@ Automator বান্ডিলগুলোতে AppleScript এমবেড �
 
 ## লোকালাইজেশন
 
-ব্যবহারকারীর দৃশ্যমান CLI, টেস্ট রানার এবং মেনু বারের স্ট্রিংগুলো কোনো তৃতীয় পক্ষের ডিপেনডেন্সি ছাড়াই `scripts/i18n.py`-এর মাধ্যমে `locales/`-এর অধীনে ৪৫টি লোকেলে (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) সরবরাহ করা হয়। লোকেল নির্ধারণের সময় প্রথমে `--lang`, তারপর `LC_ALL`, `LC_MESSAGES` ও `LANG` পরীক্ষা করা হয় এবং সবশেষে `en`-এ ফিরে যায়।
+ব্যবহারকারীর দৃশ্যমান CLI, টেস্ট রানার এবং মেনু বারের স্ট্রিংগুলো কোনো তৃতীয় পক্ষের ডিপেনডেন্সি ছাড়াই `scripts/i18n.py`-এর মাধ্যমে `locales/`-এর অধীনে ৪৮টি লোকেলে (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) সরবরাহ করা হয়। লোকেল নির্ধারণের সময় প্রথমে `--lang`, তারপর `LC_ALL`, `LC_MESSAGES` ও `LANG` পরীক্ষা করা হয় এবং সবশেষে `en`-এ ফিরে যায়।
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

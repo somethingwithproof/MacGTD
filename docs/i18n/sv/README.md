@@ -191,7 +191,7 @@ Tidigare macOS-versioner valideras inte av nuvarande CI. Skarpa leverantörskör
 
 ## Lokalisering
 
-Användarvända strängar i CLI, testkörare och menyrad levereras på 45 språk (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) under `locales/` via `scripts/i18n.py` utan några tredjepartsberoenden. Språkuppslagningen kontrollerar `--lang`, därefter `LC_ALL`, `LC_MESSAGES` och `LANG`, med `en` som reservvärde.
+Användarvända strängar i CLI, testkörare och menyrad levereras på 48 språk (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) under `locales/` via `scripts/i18n.py` utan några tredjepartsberoenden. Språkuppslagningen kontrollerar `--lang`, därefter `LC_ALL`, `LC_MESSAGES` och `LANG`, med `en` som reservvärde.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

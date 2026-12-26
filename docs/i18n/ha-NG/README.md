@@ -193,7 +193,7 @@ Tsoffin nau'ikan macOS ba a tabbatar da su ta hanyar CI na yanzu ba. Gudanarwar 
 
 ## Fassarar harsuna
 
-Rubutun CLI na mai amfani, mai gudanar da gwaji, da sandar menu suna zuwa cikin harsuna da yankuna 45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) a ƙarƙashin `locales/` ta hanyar `scripts/i18n.py` ba tare da wata dogara ga ɗakunan karatu na waje ba. Zaɓin harshe yana duba `--lang`, sannan `LC_ALL`, `LC_MESSAGES`, da `LANG`, tare da komawa zuwa `en` idan ba a saita ba.
+Rubutun CLI na mai amfani, mai gudanar da gwaji, da sandar menu suna zuwa cikin harsuna da yankuna 48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) a ƙarƙashin `locales/` ta hanyar `scripts/i18n.py` ba tare da wata dogara ga ɗakunan karatu na waje ba. Zaɓin harshe yana duba `--lang`, sannan `LC_ALL`, `LC_MESSAGES`, da `LANG`, tare da komawa zuwa `en` idan ba a saita ba.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

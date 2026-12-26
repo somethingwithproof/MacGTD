@@ -193,7 +193,7 @@ Las versiones anteriores de macOS no están validadas por la integración contin
 
 ## Localización
 
-Las cadenas visibles para el usuario de la CLI, del ejecutor de pruebas y de la barra de menús se distribuyen en 45 configuraciones regionales (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) en `locales/` mediante `scripts/i18n.py`, sin dependencias de terceros. La resolución de la configuración regional comprueba `--lang`, luego `LC_ALL`, `LC_MESSAGES` y `LANG`, usando `en` como respaldo.
+Las cadenas visibles para el usuario de la CLI, del ejecutor de pruebas y de la barra de menús se distribuyen en 48 configuraciones regionales (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) en `locales/` mediante `scripts/i18n.py`, sin dependencias de terceros. La resolución de la configuración regional comprueba `--lang`, luego `LC_ALL`, `LC_MESSAGES` y `LANG`, usando `en` como respaldo.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

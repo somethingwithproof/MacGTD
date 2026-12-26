@@ -193,7 +193,7 @@ Versões anteriores do macOS não são validadas pelo CI atual. Execuções em p
 
 ## Localização
 
-As strings voltadas ao usuário da CLI, do executor de testes e da barra de menus vêm em 45 localidades (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) em `locales/` via `scripts/i18n.py` sem nenhuma dependência de terceiros. A resolução de localidade verifica `--lang`, depois `LC_ALL`, `LC_MESSAGES` e `LANG`, usando `en` como fallback.
+As strings voltadas ao usuário da CLI, do executor de testes e da barra de menus vêm em 48 localidades (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) em `locales/` via `scripts/i18n.py` sem nenhuma dependência de terceiros. A resolução de localidade verifica `--lang`, depois `LC_ALL`, `LC_MESSAGES` e `LANG`, usando `en` como fallback.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

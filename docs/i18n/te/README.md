@@ -193,7 +193,7 @@ Automator బండిల్స్ నేటివ్ Services గా రన్ 
 
 ## స్థానికీకరణ
 
-వినియోగదారులకు కనిపించే CLI, టెస్ట్ రన్నర్ మరియు మెనూ బార్ స్ట్రింగ్‌లు ఎటువంటి థర్డ్-పార్టీ డిపెండెన్సీలు లేకుండా `scripts/i18n.py` ద్వారా `locales/` క్రింద 45 లోకేల్‌లలో (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) అందించబడతాయి. లోకేల్ రిజల్యూషన్ `--lang`, ఆపై `LC_ALL`, `LC_MESSAGES`, మరియు `LANG` లను తనిఖీ చేసి, చివరికి `en` కు ఫాల్‌బ్యాక్ అవుతుంది.
+వినియోగదారులకు కనిపించే CLI, టెస్ట్ రన్నర్ మరియు మెనూ బార్ స్ట్రింగ్‌లు ఎటువంటి థర్డ్-పార్టీ డిపెండెన్సీలు లేకుండా `scripts/i18n.py` ద్వారా `locales/` క్రింద 48 లోకేల్‌లలో (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) అందించబడతాయి. లోకేల్ రిజల్యూషన్ `--lang`, ఆపై `LC_ALL`, `LC_MESSAGES`, మరియు `LANG` లను తనిఖీ చేసి, చివరికి `en` కు ఫాల్‌బ్యాక్ అవుతుంది.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

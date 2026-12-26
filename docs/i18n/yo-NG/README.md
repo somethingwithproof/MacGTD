@@ -193,7 +193,7 @@ CI lọ́wọ́lọ́wọ́ kò fìdí àwọn ẹ̀yà macOS ìṣáájú múl�
 
 ## Ìṣàbámu èdè àti agbègbè
 
-Àwọn ọ̀rọ̀ CLI tí olùlò ń rí, olùṣiṣẹ́ ìdánwò, àti ọ̀pá àtòjọ wà ní èdè-agbègbè 45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) ní abẹ́ `locales/` nípasẹ̀ `scripts/i18n.py` láìsí ìgbẹ́kẹ̀lé ẹlẹ́kẹta kankan. Ìwádìí èdè-agbègbè ń ṣàyẹ̀wò `--lang`, lẹ́yìn náà `LC_ALL`, `LC_MESSAGES`, àti `LANG`, tí yóò sì padà sí `en` bí kò bá sí.
+Àwọn ọ̀rọ̀ CLI tí olùlò ń rí, olùṣiṣẹ́ ìdánwò, àti ọ̀pá àtòjọ wà ní èdè-agbègbè 48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) ní abẹ́ `locales/` nípasẹ̀ `scripts/i18n.py` láìsí ìgbẹ́kẹ̀lé ẹlẹ́kẹta kankan. Ìwádìí èdè-agbègbè ń ṣàyẹ̀wò `--lang`, lẹ́yìn náà `LC_ALL`, `LC_MESSAGES`, àti `LANG`, tí yóò sì padà sí `en` bí kò bá sí.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

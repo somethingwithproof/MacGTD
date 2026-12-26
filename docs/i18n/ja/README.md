@@ -193,7 +193,7 @@ Automator バンドルは AppleScript を埋め込むことでネイティブサ
 
 ## ローカライズ
 
-ユーザー向けの CLI、テストランナー、メニューバーの文字列は、サードパーティ依存なしの `scripts/i18n.py` を介して `locales/` 配下の 45 ロケール（`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`）で提供されています。ロケール解決では `--lang`、次に `LC_ALL`、`LC_MESSAGES`、`LANG` の順に確認し、最終的に `en` にフォールバックします。
+ユーザー向けの CLI、テストランナー、メニューバーの文字列は、サードパーティ依存なしの `scripts/i18n.py` を介して `locales/` 配下の 48 ロケール（`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`）で提供されています。ロケール解決では `--lang`、次に `LC_ALL`、`LC_MESSAGES`、`LANG` の順に確認し、最終的に `en` にフォールバックします。
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

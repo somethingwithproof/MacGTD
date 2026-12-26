@@ -191,7 +191,7 @@ Vroeëre macOS-weergawes word nie deur die huidige CI gevalideer nie. Lewendige 
 
 ## Lokalisering
 
-Gebruikersgerigte CLI-, toetsloper- en kieslysbalkstringe word in 45 lokale (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) onder `locales/` via `scripts/i18n.py` met nul derdeparty-afhanklikhede verskeep. Lokaaloplossing gaan `--lang` na, dan `LC_ALL`, `LC_MESSAGES` en `LANG`, en val terug na `en`.
+Gebruikersgerigte CLI-, toetsloper- en kieslysbalkstringe word in 48 lokale (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) onder `locales/` via `scripts/i18n.py` met nul derdeparty-afhanklikhede verskeep. Lokaaloplossing gaan `--lang` na, dan `LC_ALL`, `LC_MESSAGES` en `LANG`, en val terug na `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

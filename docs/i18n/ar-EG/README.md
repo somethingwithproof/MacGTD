@@ -193,7 +193,7 @@ gtd focus stop
 
 ## اللغات والتوطين
 
-نصوص واجهة سطر الأوامر، ومشغل الاختبارات، وشريط القوائم اللي بتظهر للمستخدم متوفرة بـ 45 لغة ومحلية (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) تحت `locales/` عن طريق `scripts/i18n.py` من غير أي مكتبات خارجية. تحديد اللغة بيفحص `--lang` الأول، وبعدين `LC_ALL` و`LC_MESSAGES` و`LANG`، ولو مفيش حاجة فيهم بيرجع لـ `en`.
+نصوص واجهة سطر الأوامر، ومشغل الاختبارات، وشريط القوائم اللي بتظهر للمستخدم متوفرة بـ 48 لغة ومحلية (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) تحت `locales/` عن طريق `scripts/i18n.py` من غير أي مكتبات خارجية. تحديد اللغة بيفحص `--lang` الأول، وبعدين `LC_ALL` و`LC_MESSAGES` و`LANG`، ولو مفيش حاجة فيهم بيرجع لـ `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

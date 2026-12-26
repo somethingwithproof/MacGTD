@@ -193,7 +193,7 @@ Bei Pull Requests und Pushes auf `main` laufen zunächst die Validierung und ans
 
 ## Lokalisierung
 
-Benutzersichtbare Zeichenketten für CLI, Test-Runner und Menüleiste werden in 45 Gebietsschemata (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) unter `locales/` über `scripts/i18n.py` ohne Drittanbieter-Abhängigkeiten ausgeliefert. Die Gebietsschema-Auflösung prüft `--lang`, dann `LC_ALL`, `LC_MESSAGES` und `LANG` und fällt auf `en` zurück.
+Benutzersichtbare Zeichenketten für CLI, Test-Runner und Menüleiste werden in 48 Gebietsschemata (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) unter `locales/` über `scripts/i18n.py` ohne Drittanbieter-Abhängigkeiten ausgeliefert. Die Gebietsschema-Auflösung prüft `--lang`, dann `LC_ALL`, `LC_MESSAGES` und `LANG` und fällt auf `en` zurück.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture
