@@ -193,7 +193,7 @@ Automator बंडल AppleScript को एम्बेड करते है
 
 ## स्थानीयकरण
 
-उपयोगकर्ता-सम्मुख CLI, परीक्षण रनर और मेनू बार स्ट्रिंग्स बिना किसी तृतीय-पक्ष निर्भरता के `scripts/i18n.py` के माध्यम से `locales/` के अंतर्गत 45 लोकेल (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) में उपलब्ध हैं। लोकेल रिज़ॉल्यूशन पहले `--lang`, फिर `LC_ALL`, `LC_MESSAGES` और `LANG` की जाँच करता है, और अंत में `en` पर फ़ॉलबैक करता है।
+उपयोगकर्ता-सम्मुख CLI, परीक्षण रनर और मेनू बार स्ट्रिंग्स बिना किसी तृतीय-पक्ष निर्भरता के `scripts/i18n.py` के माध्यम से `locales/` के अंतर्गत 48 लोकेल (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) में उपलब्ध हैं। लोकेल रिज़ॉल्यूशन पहले `--lang`, फिर `LC_ALL`, `LC_MESSAGES` और `LANG` की जाँच करता है, और अंत में `en` पर फ़ॉलबैक करता है।
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

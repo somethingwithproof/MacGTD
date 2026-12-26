@@ -193,7 +193,7 @@ Automator தொகுப்புகள் இயல்பு Services ஆக �
 
 ## உள்ளூர்மயமாக்கல்
 
-பயனர்-எதிர்கொள்ளும் CLI, சோதனை ரன்னர் மற்றும் மெனு பட்டி சரங்கள் 45 மொழிகளில் (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) `locales/` கீழ் `scripts/i18n.py` வழியாக எந்த மூன்றாம் தரப்புச் சார்புகளும் இன்றி வழங்கப்படுகின்றன. உள்ளூர்மயமாக்கல் தீர்வு `--lang`, பின்னர் `LC_ALL`, `LC_MESSAGES` மற்றும் `LANG` ஆகியவற்றைச் சரிபார்த்து, இறுதியில் `en` க்குத் திரும்புகிறது.
+பயனர்-எதிர்கொள்ளும் CLI, சோதனை ரன்னர் மற்றும் மெனு பட்டி சரங்கள் 48 மொழிகளில் (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) `locales/` கீழ் `scripts/i18n.py` வழியாக எந்த மூன்றாம் தரப்புச் சார்புகளும் இன்றி வழங்கப்படுகின்றன. உள்ளூர்மயமாக்கல் தீர்வு `--lang`, பின்னர் `LC_ALL`, `LC_MESSAGES` மற்றும் `LANG` ஆகியவற்றைச் சரிபார்த்து, இறுதியில் `en` க்குத் திரும்புகிறது.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

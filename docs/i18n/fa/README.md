@@ -193,7 +193,7 @@ gtd focus stop
 
 ## بومی‌سازی
 
-رشته‌های قابل مشاهده توسط کاربر در CLI، اجراگر آزمون و نوار منو در ۴۵ زبان (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) زیر مسیر `locales/` از طریق `scripts/i18n.py` و بدون هیچ وابستگی شخص ثالثی عرضه می‌شوند. تشخیص زبان ابتدا `--lang` و سپس `LC_ALL`، `LC_MESSAGES` و `LANG` را بررسی کرده و در نهایت به `en` بازمی‌گردد.
+رشته‌های قابل مشاهده توسط کاربر در CLI، اجراگر آزمون و نوار منو در ۴۸ زبان (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) زیر مسیر `locales/` از طریق `scripts/i18n.py` و بدون هیچ وابستگی شخص ثالثی عرضه می‌شوند. تشخیص زبان ابتدا `--lang` و سپس `LC_ALL`، `LC_MESSAGES` و `LANG` را بررسی کرده و در نهایت به `en` بازمی‌گردد.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

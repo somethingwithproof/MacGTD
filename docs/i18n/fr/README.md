@@ -191,7 +191,7 @@ Les versions antérieures de macOS ne sont pas validées par l'intégration cont
 
 ## Localisation
 
-Les chaînes destinées à l'utilisateur de l'interface en ligne de commande, du lanceur de tests et de la barre des menus sont fournies en 45 langues (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) sous `locales/` via `scripts/i18n.py` sans aucune dépendance tierce. La résolution de la langue vérifie `--lang`, puis `LC_ALL`, `LC_MESSAGES` et `LANG`, avec `en` comme solution de repli.
+Les chaînes destinées à l'utilisateur de l'interface en ligne de commande, du lanceur de tests et de la barre des menus sont fournies en 48 langues (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) sous `locales/` via `scripts/i18n.py` sans aucune dépendance tierce. La résolution de la langue vérifie `--lang`, puis `LC_ALL`, `LC_MESSAGES` et `LANG`, avec `en` comme solution de repli.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

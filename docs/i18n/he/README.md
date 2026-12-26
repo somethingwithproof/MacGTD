@@ -193,7 +193,7 @@ gtd focus stop
 
 ## לוקליזציה
 
-מחרוזות CLI המופנות למשתמש, מריץ הבדיקות ושורת התפריטים מופצות ב-45 שפות/לוקאלים (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) תחת `locales/` באמצעות `scripts/i18n.py` עם אפס תלויות צד שלישי. זיהוי הלוקאל בודק את `--lang`, ולאחר מכן את `LC_ALL`, `LC_MESSAGES` ו-`LANG`, עם נסיגה ל-`en`.
+מחרוזות CLI המופנות למשתמש, מריץ הבדיקות ושורת התפריטים מופצות ב-48 שפות/לוקאלים (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) תחת `locales/` באמצעות `scripts/i18n.py` עם אפס תלויות צד שלישי. זיהוי הלוקאל בודק את `--lang`, ולאחר מכן את `LC_ALL`, `LC_MESSAGES` ו-`LANG`, עם נסיגה ל-`en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

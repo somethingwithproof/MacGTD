@@ -193,7 +193,7 @@ Automator 工作流包内嵌 AppleScript，使其能够作为原生系统“服�
 
 ## 本地化
 
-面向用户的 CLI、测试运行器及菜单栏字符串内置 45 种语言环境（`en`、`de`、`es`、`fr`、`it`、`pt-BR`、`nl`、`ru`、`uk`、`ja`、`ko`、`zh-CN`、`zh-TW`、`ar`、`hi`、`pl`、`tr`、`sv`、`vi`、`id`、`af-ZA`、`am-ET`、`ar-EG`、`ar-MA`、`fr-MA`、`fr-SN`、`ha-NG`、`ig-NG`、`mg-MG`、`rw-RW`、`so-SO`、`sw-KE`、`xh-ZA`、`yo-NG`、`zu-ZA`、`bn`、`fa`、`he`、`mr`、`ta`、`te`、`th`、`ur`、`ms`、`fil`），存放在 `locales/` 目录下，并通过零第三方依赖的 `scripts/i18n.py` 提供支持。语言环境解析顺序为依次检查 `--lang`、`LC_ALL`、`LC_MESSAGES` 和 `LANG`，最终回退到 `en`。
+面向用户的 CLI、测试运行器及菜单栏字符串内置 48 种语言环境（`en`、`de`、`es`、`fr`、`it`、`pt-BR`、`nl`、`ru`、`uk`、`ja`、`ko`、`zh-CN`、`zh-TW`、`ar`、`hi`、`pl`、`tr`、`sv`、`vi`、`id`、`af-ZA`、`am-ET`、`ar-EG`、`ar-MA`、`fr-MA`、`fr-SN`、`ha-NG`、`ig-NG`、`mg-MG`、`rw-RW`、`so-SO`、`sw-KE`、`xh-ZA`、`yo-NG`、`zu-ZA`、`bn`、`fa`、`he`、`mr`、`ta`、`te`、`th`、`ur`、`ms`、`fil`、`bs`、`hr`、`sr`），存放在 `locales/` 目录下，并通过零第三方依赖的 `scripts/i18n.py` 提供支持。语言环境解析顺序为依次检查 `--lang`、`LC_ALL`、`LC_MESSAGES` 和 `LANG`，最终回退到 `en`。
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

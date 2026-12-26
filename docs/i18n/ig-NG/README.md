@@ -193,7 +193,7 @@ CI dị ugbu a anaghị enyochapụta ụdị macOS ndị tọrọ. Ngba nnwale 
 
 ## Nhazi asụsụ mpaghara
 
-Ederede CLI nke onye ọrụ na-ahụ, onye na-agba nnwale, na ogwe menu na-abịa n'asụsụ mpaghara 45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) n'okpuru `locales/` site na `scripts/i18n.py` n'enweghị ngwa ndị ọzọ a dabere na ha. Nhọpụta asụsụ mpaghara na-enyocha `--lang`, wee lelee `LC_ALL`, `LC_MESSAGES`, na `LANG`, tupu ọ laghachi na `en`.
+Ederede CLI nke onye ọrụ na-ahụ, onye na-agba nnwale, na ogwe menu na-abịa n'asụsụ mpaghara 48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) n'okpuru `locales/` site na `scripts/i18n.py` n'enweghị ngwa ndị ọzọ a dabere na ha. Nhọpụta asụsụ mpaghara na-enyocha `--lang`, wee lelee `LC_ALL`, `LC_MESSAGES`, na `LANG`, tupu ọ laghachi na `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

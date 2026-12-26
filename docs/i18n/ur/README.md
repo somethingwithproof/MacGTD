@@ -193,7 +193,7 @@ Automator بنڈلز میں AppleScript شامل ہوتا ہے تاکہ وہ م�
 
 ## لوکلائزیشن
 
-صارف کے سامنے آنے والی CLI، ٹیسٹ رنر، اور مینو بار اسٹرنگز بغیر کسی تھرڈ پارٹی انحصار کے `scripts/i18n.py` کے ذریعے `locales/` کے تحت 45 لوکیلز (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) میں فراہم کی جاتی ہیں۔ لوکیل کا تعین پہلے `--lang`، پھر `LC_ALL`، `LC_MESSAGES`، اور `LANG` کی جانچ کرتا ہے، اور آخر میں `en` پر واپس آ جاتا ہے۔
+صارف کے سامنے آنے والی CLI، ٹیسٹ رنر، اور مینو بار اسٹرنگز بغیر کسی تھرڈ پارٹی انحصار کے `scripts/i18n.py` کے ذریعے `locales/` کے تحت 48 لوکیلز (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) میں فراہم کی جاتی ہیں۔ لوکیل کا تعین پہلے `--lang`، پھر `LC_ALL`، `LC_MESSAGES`، اور `LANG` کی جانچ کرتا ہے، اور آخر میں `en` پر واپس آ جاتا ہے۔
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

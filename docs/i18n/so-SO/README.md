@@ -193,7 +193,7 @@ Noocyadii hore ee macOS laguma xaqiijin CI-ga hadda jira. Socodsiinta tooska ah 
 
 ## Deegaamaynta luqadda
 
-Qoraallada CLI ee u muuqda isticmaalaha, socodsiiyaha tijaabada, iyo barta menu-ga waxay ku yimaadaan 45 deegaan-luqadeed (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) oo ku hoos jira `locales/` iyadoo loo marayo `scripts/i18n.py` iyada oo aan lahayn wax ku-tiirsanaan dhinac saddexaad ah. Go'aaminta deegaan-luqadeedku waxay hubisaa `--lang`, ka dibna `LC_ALL`, `LC_MESSAGES`, iyo `LANG`, iyadoo ugu dambayn ku noqonaysa `en`.
+Qoraallada CLI ee u muuqda isticmaalaha, socodsiiyaha tijaabada, iyo barta menu-ga waxay ku yimaadaan 48 deegaan-luqadeed (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) oo ku hoos jira `locales/` iyadoo loo marayo `scripts/i18n.py` iyada oo aan lahayn wax ku-tiirsanaan dhinac saddexaad ah. Go'aaminta deegaan-luqadeedku waxay hubisaa `--lang`, ka dibna `LC_ALL`, `LC_MESSAGES`, iyo `LANG`, iyadoo ugu dambayn ku noqonaysa `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

@@ -193,7 +193,7 @@ Izinguqulo zangaphambilini ze-macOS aziqinisekisiwe yi-CI yamanje. Ukugijima kwa
 
 ## Ukuhumusha ngezilimi zendawo
 
-Izintambo zombhalo ze-CLI ezibonwa ngumsebenzisi, ze-test runner, nezebha yemenyu zitholakala ngezilimi zendawo ezingu-45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) ngaphansi kwe-`locales/` nge-`scripts/i18n.py` ngaphandle kokuncika ezinhlelweni zangaphandle. Ukuxazulula ulimi lwendawo kuhlola i-`--lang`, bese kuba yi-`LC_ALL`, `LC_MESSAGES`, ne-`LANG`, kubuyele ku-`en` uma kungatholakali.
+Izintambo zombhalo ze-CLI ezibonwa ngumsebenzisi, ze-test runner, nezebha yemenyu zitholakala ngezilimi zendawo ezingu-48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) ngaphansi kwe-`locales/` nge-`scripts/i18n.py` ngaphandle kokuncika ezinhlelweni zangaphandle. Ukuxazulula ulimi lwendawo kuhlola i-`--lang`, bese kuba yi-`LC_ALL`, `LC_MESSAGES`, ne-`LANG`, kubuyele ku-`en` uma kungatholakali.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

@@ -193,7 +193,7 @@ Pull-реквесты и отправки изменений в `main` запу�
 
 ## Локализация
 
-Пользовательские строки интерфейса командной строки, модуля запуска тестов и строки меню поставляются на 45 языках (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) в каталоге `locales/` через `scripts/i18n.py` без сторонних зависимостей. При определении локали сначала проверяется `--lang`, затем `LC_ALL`, `LC_MESSAGES` и `LANG` с откатом к `en`.
+Пользовательские строки интерфейса командной строки, модуля запуска тестов и строки меню поставляются на 48 языках (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) в каталоге `locales/` через `scripts/i18n.py` без сторонних зависимостей. При определении локали сначала проверяется `--lang`, затем `LC_ALL`, `LC_MESSAGES` и `LANG` с откатом к `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

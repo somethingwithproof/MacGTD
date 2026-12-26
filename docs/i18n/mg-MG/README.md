@@ -193,7 +193,7 @@ Tsy voamarina amin'ny CI ankehitriny ireo dika macOS taloha kokoa. Mitaky tsiamb
 
 ## Fampifanarahana amin'ny fiteny
 
-Ireo lahatsoratra aseho amin'ny mpampiasa ho an'ny CLI, mpampandeha fitsapana, ary tsipika menio dia misy amin'ny fiteny sy faritra 45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) ao anatin'ny `locales/` amin'ny alalan'ny `scripts/i18n.py` ary tsy miankina amin'ny tranomboky ivelany. Ny famaritana ny fiteny dia mijery ny `--lang`, avy eo ny `LC_ALL`, `LC_MESSAGES`, ary `LANG`, ka miverina amin'ny `en` raha tsy misy.
+Ireo lahatsoratra aseho amin'ny mpampiasa ho an'ny CLI, mpampandeha fitsapana, ary tsipika menio dia misy amin'ny fiteny sy faritra 48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) ao anatin'ny `locales/` amin'ny alalan'ny `scripts/i18n.py` ary tsy miankina amin'ny tranomboky ivelany. Ny famaritana ny fiteny dia mijery ny `--lang`, avy eo ny `LC_ALL`, `LC_MESSAGES`, ary `LANG`, ka miverina amin'ny `en` raha tsy misy.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

@@ -191,7 +191,7 @@ Pull Request와 `main` 푸시 시 검증에 이어 네이티브 E2E가 실행됩
 
 ## 현지화
 
-사용자용 CLI, 테스트 러너 및 메뉴 막대 문자열은 서드파티 의존성 없이 `scripts/i18n.py`를 통해 `locales/` 아래 45개 로케일(`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`)로 제공됩니다. 로케일 결정은 `--lang`, `LC_ALL`, `LC_MESSAGES`, `LANG` 순으로 확인하며, 해당하는 값이 없으면 `en`으로 대체됩니다.
+사용자용 CLI, 테스트 러너 및 메뉴 막대 문자열은 서드파티 의존성 없이 `scripts/i18n.py`를 통해 `locales/` 아래 48개 로케일(`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`)로 제공됩니다. 로케일 결정은 `--lang`, `LC_ALL`, `LC_MESSAGES`, `LANG` 순으로 확인하며, 해당하는 값이 없으면 `en`으로 대체됩니다.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

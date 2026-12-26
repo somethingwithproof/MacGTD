@@ -193,7 +193,7 @@ Matoleo ya awali ya macOS hayathibitishwi na CI ya sasa. Uendeshaji wa watoa hud
 
 ## Ujanibishaji
 
-Mifuatano ya CLI inayowakabili watumiaji, mwendeshaji wa majaribio, na upau wa menyu hutolewa katika lugha 45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) chini ya `locales/` kupitia `scripts/i18n.py` bila vitegemezi vyovyote vya wahusika wengine. Utatuzi wa lugha hukagua `--lang`, kisha `LC_ALL`, `LC_MESSAGES`, na `LANG`, ukirudi kwenye `en`.
+Mifuatano ya CLI inayowakabili watumiaji, mwendeshaji wa majaribio, na upau wa menyu hutolewa katika lugha 48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) chini ya `locales/` kupitia `scripts/i18n.py` bila vitegemezi vyovyote vya wahusika wengine. Utatuzi wa lugha hukagua `--lang`, kisha `LC_ALL`, `LC_MESSAGES`, na `LANG`, ukirudi kwenye `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

@@ -193,7 +193,7 @@ gtd focus stop
 
 ## Локалізація
 
-Інтерфейсні рядки CLI, засобу запуску тестів і рядка меню постачаються 45 локалями (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) у каталозі `locales/` за допомогою `scripts/i18n.py` без жодних сторонніх залежностей. Визначення локалі перевіряє `--lang`, далі `LC_ALL`, `LC_MESSAGES` та `LANG`, і за замовчуванням повертається до `en`.
+Інтерфейсні рядки CLI, засобу запуску тестів і рядка меню постачаються 48 локалями (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) у каталозі `locales/` за допомогою `scripts/i18n.py` без жодних сторонніх залежностей. Визначення локалі перевіряє `--lang`, далі `LC_ALL`, `LC_MESSAGES` та `LANG`, і за замовчуванням повертається до `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

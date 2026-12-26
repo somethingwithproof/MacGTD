@@ -193,7 +193,7 @@ Versi macOS yang lebih lama tidak divalidasi oleh CI saat ini. Eksekusi penyedia
 
 ## Pelokalan
 
-String CLI yang menghadap pengguna, test runner, dan bilah menu tersedia dalam 45 lokal (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) di bawah `locales/` melalui `scripts/i18n.py` tanpa dependensi pihak ketiga. Resolusi lokal memeriksa `--lang`, lalu `LC_ALL`, `LC_MESSAGES`, dan `LANG`, dengan cadangan ke `en`.
+String CLI yang menghadap pengguna, test runner, dan bilah menu tersedia dalam 48 lokal (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) di bawah `locales/` melalui `scripts/i18n.py` tanpa dependensi pihak ketiga. Resolusi lokal memeriksa `--lang`, lalu `LC_ALL`, `LC_MESSAGES`, dan `LANG`, dengan cadangan ke `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

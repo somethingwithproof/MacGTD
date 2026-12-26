@@ -193,7 +193,7 @@ Hindi na-validate ng kasalukuyang CI ang mga mas lumang bersyon ng macOS. Nangan
 
 ## Lokalisasyon
 
-Ang mga string sa CLI na nakikita ng user, test runner, at menu bar ay ipinapadala sa 45 locale (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) sa ilalim ng `locales/` sa pamamagitan ng `scripts/i18n.py` nang walang anumang third-party na dependency. Sinusuri ng paglutas ng locale ang `--lang`, pagkatapos ay `LC_ALL`, `LC_MESSAGES`, at `LANG`, at babalik sa `en` kung wala.
+Ang mga string sa CLI na nakikita ng user, test runner, at menu bar ay ipinapadala sa 48 locale (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) sa ilalim ng `locales/` sa pamamagitan ng `scripts/i18n.py` nang walang anumang third-party na dependency. Sinusuri ng paglutas ng locale ang `--lang`, pagkatapos ay `LC_ALL`, `LC_MESSAGES`, at `LANG`, at babalik sa `en` kung wala.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

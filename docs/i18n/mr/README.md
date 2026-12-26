@@ -193,7 +193,7 @@ Automator बंडल्स AppleScript एम्बेड करतात ज�
 
 ## स्थानिकीकरण
 
-वापरकर्ता-समोर येणारे CLI, चाचणी रनर आणि मेनू बार मजकूर कोणत्याही तृतीय-पक्ष अवलंबनाशिवाय `scripts/i18n.py` द्वारे `locales/` अंतर्गत 45 लोकॅल्समध्ये (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) उपलब्ध आहेत. लोकॅल निश्चिती आधी `--lang`, नंतर `LC_ALL`, `LC_MESSAGES` आणि `LANG` तपासते, आणि काहीही न मिळाल्यास `en` वापरते.
+वापरकर्ता-समोर येणारे CLI, चाचणी रनर आणि मेनू बार मजकूर कोणत्याही तृतीय-पक्ष अवलंबनाशिवाय `scripts/i18n.py` द्वारे `locales/` अंतर्गत 48 लोकॅल्समध्ये (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) उपलब्ध आहेत. लोकॅल निश्चिती आधी `--lang`, नंतर `LC_ALL`, `LC_MESSAGES` आणि `LANG` तपासते, आणि काहीही न मिळाल्यास `en` वापरते.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

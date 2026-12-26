@@ -193,7 +193,7 @@ Automator 套組內嵌 AppleScript，使其能作為原生「服務」執行。A
 
 ## 在地化
 
-使用者介面的 CLI、測試執行器與選單列字串透過 `scripts/i18n.py` 以零第三方相依性的方式提供 45 種語系（`en`、`de`、`es`、`fr`、`it`、`pt-BR`、`nl`、`ru`、`uk`、`ja`、`ko`、`zh-CN`、`zh-TW`、`ar`、`hi`、`pl`、`tr`、`sv`、`vi`、`id`、`af-ZA`、`am-ET`、`ar-EG`、`ar-MA`、`fr-MA`、`fr-SN`、`ha-NG`、`ig-NG`、`mg-MG`、`rw-RW`、`so-SO`、`sw-KE`、`xh-ZA`、`yo-NG`、`zu-ZA`、`bn`、`fa`、`he`、`mr`、`ta`、`te`、`th`、`ur`、`ms`、`fil`），存放於 `locales/` 目錄下。語系解析順序會先檢查 `--lang`，接著依序檢查 `LC_ALL`、`LC_MESSAGES` 與 `LANG`，若皆未設定則退回使用 `en`。
+使用者介面的 CLI、測試執行器與選單列字串透過 `scripts/i18n.py` 以零第三方相依性的方式提供 48 種語系（`en`、`de`、`es`、`fr`、`it`、`pt-BR`、`nl`、`ru`、`uk`、`ja`、`ko`、`zh-CN`、`zh-TW`、`ar`、`hi`、`pl`、`tr`、`sv`、`vi`、`id`、`af-ZA`、`am-ET`、`ar-EG`、`ar-MA`、`fr-MA`、`fr-SN`、`ha-NG`、`ig-NG`、`mg-MG`、`rw-RW`、`so-SO`、`sw-KE`、`xh-ZA`、`yo-NG`、`zu-ZA`、`bn`、`fa`、`he`、`mr`、`ta`、`te`、`th`、`ur`、`ms`、`fil`、`bs`、`hr`、`sr`），存放於 `locales/` 目錄下。語系解析順序會先檢查 `--lang`，接著依序檢查 `LC_ALL`、`LC_MESSAGES` 與 `LANG`，若皆未設定則退回使用 `en`。
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

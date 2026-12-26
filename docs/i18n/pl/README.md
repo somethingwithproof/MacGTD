@@ -191,7 +191,7 @@ Wcześniejsze wersje systemu macOS nie są weryfikowane przez obecne CI. Uruchom
 
 ## Lokalizacja
 
-Komunikaty dla użytkownika w CLI, runnerze testów oraz na pasku menu są dostarczane w 45 wersjach językowych (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) w katalogu `locales/` za pośrednictwem `scripts/i18n.py` bez żadnych zależności zewnętrznych. Rozpoznawanie ustawień regionalnych sprawdza `--lang`, następnie `LC_ALL`, `LC_MESSAGES` i `LANG`, z powrotem awaryjnym do `en`.
+Komunikaty dla użytkownika w CLI, runnerze testów oraz na pasku menu są dostarczane w 48 wersjach językowych (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) w katalogu `locales/` za pośrednictwem `scripts/i18n.py` bez żadnych zależności zewnętrznych. Rozpoznawanie ustawień regionalnych sprawdza `--lang`, następnie `LC_ALL`, `LC_MESSAGES` i `LANG`, z powrotem awaryjnym do `en`.
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture

@@ -193,7 +193,7 @@ macOS เวอร์ชันก่อนหน้าไม่ได้รั�
 
 ## การแปลภาษาท้องถิ่น
 
-ข้อความ CLI ที่แสดงต่อผู้ใช้ ตัวรันการทดสอบ และแถบเมนูมาพร้อม 45 ภาษา (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) ภายใต้ `locales/` ผ่าน `scripts/i18n.py` โดยไม่พึ่งพาไลบรารีภายนอก การเลือกภาษาจะตรวจสอบ `--lang` จากนั้นตามด้วย `LC_ALL`, `LC_MESSAGES` และ `LANG` แล้วจึงย้อนกลับไปใช้ `en`
+ข้อความ CLI ที่แสดงต่อผู้ใช้ ตัวรันการทดสอบ และแถบเมนูมาพร้อม 48 ภาษา (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) ภายใต้ `locales/` ผ่าน `scripts/i18n.py` โดยไม่พึ่งพาไลบรารีภายนอก การเลือกภาษาจะตรวจสอบ `--lang` จากนั้นตามด้วย `LC_ALL`, `LC_MESSAGES` และ `LANG` แล้วจึงย้อนกลับไปใช้ `en`
 
 ```bash
 python3 scripts/i18n.py --lang de menubar.quick_capture
