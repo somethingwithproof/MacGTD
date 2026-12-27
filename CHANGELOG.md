@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Alfred now shows the MacGTD version. The 3.0.0 workflow reported `1.1.0-beta.1` and linked to a page that no longer exists.
+- A release tag must now match the version in the Alfred workflow.
 - Hosted end-to-end tests wait until Accessibility access works again before retrying a dialog.
 
 ## [3.0.0] - 2026-12-22

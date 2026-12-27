@@ -40,6 +40,8 @@ jobs:
         run: |
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo 'Expected a stable semantic version tag' >&2; exit 1; }
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          version=$(plutil -extract version raw workflows/alfred/workflow/info.plist)
+          [[ "$RELEASE_TAG" == "v$version" ]] || { echo "Tag $RELEASE_TAG does not match Alfred workflow version $version" >&2; exit 1; }
       - name: Package current source and compiled library
         run: ./scripts/package-release.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

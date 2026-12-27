@@ -43,6 +43,19 @@ git diff --check
 
 Build outputs are written under `dist/`. Package validation compares contents with current source and rejects missing or stale files. Keep setup examples, API versions, and documentation synchronized with the implementation.
 
+## Publish a release
+
+Maintainers only. In a pull request, set `version` in `workflows/alfred/workflow/info.plist` and rename the `Unreleased` section of [CHANGELOG.md](CHANGELOG.md) to that version and date. After it merges and `main` passes CI, sign and push the tag:
+
+```bash
+version=$(plutil -extract version raw workflows/alfred/workflow/info.plist)
+git tag -s "v$version" -m "MacGTD $version"
+git verify-tag "v$version"
+git push origin "refs/tags/v$version"
+```
+
+The tag runs validation, builds and attests the packages, and creates a draft release. The build stops if the tag is not on `main` or does not match the workflow version. Check the draft's files and notes, then publish it.
+
 ## E2E scope
 
 The default hosted `automator` suite includes native Reminders/Calendar readback and all four API capture dialogs through a local HTTPS fixture. It does not require external credentials or licensed apps.
