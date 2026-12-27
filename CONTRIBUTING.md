@@ -48,11 +48,12 @@ Build outputs are written under `dist/`. Package validation compares contents wi
 Maintainers only. In a pull request, set `version` in `workflows/alfred/workflow/info.plist` and rename the `Unreleased` section of [CHANGELOG.md](CHANGELOG.md) to that version and date. After it merges and `main` passes CI, sign and push the tag from an up-to-date `main`:
 
 ```bash
-git switch main && git pull --ff-only
-version=$(plutil -extract version raw workflows/alfred/workflow/info.plist)
-git tag -s "v$version" -m "MacGTD $version"
-git verify-tag "v$version"
-git push origin "refs/tags/v$version"
+git switch main &&
+  git pull --ff-only &&
+  version=$(plutil -extract version raw workflows/alfred/workflow/info.plist) &&
+  git tag -s "v$version" -m "MacGTD $version" &&
+  git verify-tag "v$version" &&
+  git push origin "refs/tags/v$version"
 ```
 
 The tag runs validation, builds and attests the packages, and creates a draft release. The build stops if the tag is not on `main` or does not match the workflow version. Check the draft's files and notes, then publish it.
