@@ -105,6 +105,14 @@ class Validation(unittest.TestCase):
                         with self.assertRaisesRegex(AssertionError, re.escape(invalid)):
                             command(sys.executable, "scripts/verify-release.py", full, candidate)
 
+    def test_alfred_version_is_not_older_than_the_changelog(self):
+        info = plistlib.loads((ROOT / "workflows/alfred/workflow/info.plist").read_bytes())
+        self.assertRegex(info["version"], r"^\d+\.\d+\.\d+$")
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        newest = re.search(r"^## \[(\d+\.\d+\.\d+)\]", changelog, re.MULTILINE)
+        self.assertIsNotNone(newest)
+        self.assertGreaterEqual(*([int(n) for n in v.split(".")] for v in (info["version"], newest[1])))
+
     def test_alfred_action_targets(self):
         source = ROOT / "workflows/alfred/workflow"
         info = plistlib.loads((source / "info.plist").read_bytes())
